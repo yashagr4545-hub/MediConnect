@@ -1,0 +1,32 @@
+{
+  "name": "mediconnect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MediConnect - hospital appointment booking system (monorepo)",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c cyan,magenta \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "dev:server": "npm run dev --workspace server",
+    "dev:client": "npm run dev --workspace client",
+    "build": "npm run build --workspace server && npm run build --workspace client",
+    "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace client",
+    "test": "npm run test --workspace server && npm run test --workspace client",
+    "test:server": "npm run test --workspace server",
+    "test:client": "npm run test --workspace client",
+    "db:init": "npm run db:init --workspace server",
+    "create:admin": "npm run create:admin --workspace server",
+    "seed:doctors": "npm run seed:doctors --workspace server",
+    "start:server": "npm run start --workspace server",
+    "preview:client": "npm run preview --workspace client",
+    "check:socket": "npm run check:socket --workspace server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
